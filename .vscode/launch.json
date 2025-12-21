@@ -10,7 +10,7 @@
       "args": [
         "serve",
         "--with-mocks",
-        "--in-memory?"
+        "--in-memory"
       ],
       "skipFiles": [
         "<node_internals>/**"

@@ -1,0 +1,80 @@
+@serviceName = bookshop
+
+###
+# @name QueryBooks
+GET http://localhost:4004/odata/v4/{{serviceName}}/Books
+
+@Newbook_ID = {{ QueryBooks.response.body.value[4].ID }}
+###
+# @name CreateBook
+PATCH http://localhost:4004/odata/v4/{{serviceName}}/Books({{Newbook_ID}})
+Content-Type: application/json
+
+ {     "stock": 50,
+      "price": 5
+ }
+
+
+#------------------------------------------------------------------------
+###
+# @name Deleteoperation
+DELETE http://localhost:4004/odata/v4/{{serviceName}}/Books({{}})
+
+###
+POST  http://localhost:4004/odata/v4/bookshop/Books(541ec47c-2609-4eaf-9b32-c9e84555012e)/UpdateStock
+Content-Type: application/json
+
+{ 
+  "stock":-5
+}
+
+
+
+# ---How to read a book by name and update the stock---
+### update stock for book name New Rome
+
+@bookName = Dhrandhar
+
+# @name getBook
+GET http://localhost:4004/odata/v4/bookshop/Books?$filter=name eq '{{bookName}}'
+
+@book_Id=  {{getBook.response.body.value[0].ID}} 
+###
+
+PATCH http://localhost:4004/odata/v4/bookshop/Books({{book_Id}})
+Content-Type:application/json
+Accept: application/json
+
+{"stock":100}
+
+
+# reading orders
+###
+GET http://localhost:4004/odata/v4/bookshop/Orders
+
+###
+@OrderNumber=56307198-67b5-464e-91f5-6834d97da125
+GET http://localhost:4004/odata/v4/bookshop/Orders({{OrderNumber}})?$expand=Items
+###
+POST    http://localhost:4004/odata/v4/bookshop/Orders({{OrderNumber}})?$expand=Items
+Content-Type: application/json
+Accept: application/json
+
+{
+    "comment":"Third order",
+    "Items":[
+        
+                {
+                "pos":10,
+                "quantity":150
+                },
+                {
+                "pos":20,
+                "quantity":250
+                }
+            ]
+    
+}
+
+###
+Get http://localhost:4004/odata/v4/bookshop/Orders?$expand=Items($expand=book($expand=author))
