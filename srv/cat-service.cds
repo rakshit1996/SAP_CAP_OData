@@ -15,4 +15,3 @@ extend my.Books with {
     entity Orders as projection on my.Orders;
     function totalStock() returns Integer;
 }
-j
